@@ -4,10 +4,8 @@
 /**
  * Refuse to publish a PHP build that predates the patch for its own branch.
  *
- * Comparing against a single floor is not enough. Every branch was patched on
- * a different date, so 8.5.11 is greater than 8.4.27 and still carries
- * CVE-2026-109618 and CVE-2026-109619. A version check that only knows about
- * the 8.4 branch would wave that build straight through.
+ * Patch floors are branch-specific. The November 2026 releases cover
+ * CVE-2026-128064 (HTTPS/FTPS stream handling) and earlier fixes.
  *
  * Usage: php scripts/check-php-version.php [version]
  *
@@ -16,10 +14,10 @@
  */
 
 const PATCHED_MINIMUMS = [
-    '8.2' => '8.2.35',
-    '8.3' => '8.3.36',
-    '8.4' => '8.4.27',
-    '8.5' => '8.5.12',
+    '8.2' => '8.2.36',
+    '8.3' => '8.3.37',
+    '8.4' => '8.4.28',
+    '8.5' => '8.5.13',
 ];
 
 $version = $argv[1] ?? PHP_VERSION;
