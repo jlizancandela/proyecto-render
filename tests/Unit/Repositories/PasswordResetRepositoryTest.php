@@ -48,7 +48,17 @@ test('getUserByResetToken returns user when token is valid', function () {
 
     $stmt->shouldReceive('execute')
         ->once()
-        ->with([':token' => 'valid-token'])
+        ->with(Mockery::on(static function (array $params): bool {
+            $now = $params[':now'] ?? null;
+            if (count($params) !== 2 || ($params[':token'] ?? null) !== 'valid-token' || !is_string($now)) {
+                return false;
+            }
+
+            // The repository uses the current time; validate it without depending on the exact second.
+            $timestamp = DateTimeImmutable::createFromFormat('Y-m-d H:i:s', $now);
+
+            return $timestamp !== false && $timestamp->format('Y-m-d H:i:s') === $now;
+        }))
         ->andReturn(true);
 
     $stmt->shouldReceive('fetch')
