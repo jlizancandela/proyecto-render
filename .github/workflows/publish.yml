@@ -9,6 +9,7 @@ on:
     branches: [main]
     paths:
       - "Dockerfile"
+      - "scripts/check-php-version.php"
       - "docker/**"
       - "composer.json"
       - "composer.lock"
@@ -23,6 +24,7 @@ on:
   pull_request:
     paths:
       - "Dockerfile"
+      - "scripts/check-php-version.php"
       - "docker/**"
       - "composer.json"
       - "composer.lock"
@@ -39,7 +41,8 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  IMAGE: jlizancandela/peluqueria:latest
+  # Preserve :latest for the separate production repository (jlizancandela/proyecto).
+  IMAGE: jlizancandela/peluqueria:proyecto-render
 
 jobs:
   test:
@@ -100,6 +103,4 @@ jobs:
       - name: Push to Docker Hub
         run: docker push "$IMAGE"
 
-      # Production is the local server stack in ~/svr, which a hosted runner
-      # cannot reach. Publishing the image is the automated half; picking it up
-      # is `just deploy` from the machine that hosts the stack.
+      # Publishing this variant does not deploy it or change the server image.
